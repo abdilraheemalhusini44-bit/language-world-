@@ -80,7 +80,7 @@ function makeRoom(p){
  }
  scene.add(g);roomGroups.set(p.id,g);buildingMeshes.push({place:p,mesh:g,roof});
  const item=(en,ar,x,z,type='box')=>{
- const g=new THREE.Group(),wood=mat(0x98643d),darkWood=mat(0x68432f),fabric=mat(0x547c9e),metal=mat(0x65717c),white=mat(0xe8e5dc),green=mat(0x438d59);
+ const g=new THREE.Group(),wood=mat(0x98643d),darkWood=mat(0x68432f),fabric=mat(0x547c9e),metal=mat(0x65717c),white=mat(0xe8e5dc),green=mat(0x438d59),gold=mat(0xe0b65c);
  const part=(geo,material,px,py,pz)=>{const m=new THREE.Mesh(geo,material);m.position.set(px,py,pz);g.add(m);return m};
  if(en==='Chair'){
   part(new THREE.BoxGeometry(.85,.14,.78),wood,0,.62,0);part(new THREE.BoxGeometry(.85,.85,.13),fabric,0,1.08,-.31);
