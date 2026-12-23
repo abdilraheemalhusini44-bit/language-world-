@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101b36"><meta name="description" content="Explore a 3D world and learn English.">
-<link rel="stylesheet" href="./style.css?v=quiz-flow-v12"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css?v=quiz-flow-v13"><link rel="manifest" href="./manifest.webmanifest">
 <title>Language World</title>
 </head>
 <body>
@@ -16,7 +16,7 @@
 <div id="viewControls" aria-label="Camera direction"><button data-view="back" title="View behind">⬇️</button><button data-view="left" title="View left">⬅️</button><button data-view="front" title="View front">⬆️</button><button data-view="right" title="View right">➡️</button></div>
 <div id="buttons"><button id="run">🏃<small>RUN</small></button><button id="jump">⬆️<small>JUMP</small></button><button id="interact">✦<small>INTERACT</small></button></div>
 <section id="quizPanel" class="hidden" aria-live="polite"><button id="quizClose" class="panelClose">×</button><div class="quizEyebrow">QUICK QUIZ</div><h2 id="quizTitle">Vocabulary Challenge</h2><p id="quizProgress">Choose the correct meaning</p><h3 id="quizQuestion">What does this word mean?</h3><div id="quizChoices"></div><p id="quizFeedback"></p><button id="quizNext" class="wideButton gold" disabled>NEXT ➜</button></section>
-<section id="dialogue" class="hidden"><b id="speaker">ALEX</b><button id="close">×</button><h2 id="english">Hello! How are you?</h2><p id="arabic">مرحبًا! كيف حالك؟</p><button id="listen">🔊 Listen</button><button id="answer">I'm fine, thank you!</button><p id="feedback"></p></section>
+<section id="dialogue" class="hidden"><b id="speaker">ALEX</b><button id="close">×</button><h2 id="english">Hello! How are you?</h2><p id="arabic">مرحبًا! كيف حالك؟</p><button id="listen">🔊 Listen</button><div id="dialogueChoices"></div><p id="feedback"></p><button id="dialogueNext" class="wideButton gold" disabled>NEXT ➜</button></section>
 <section id="celebration" class="hidden" role="dialog" aria-live="polite"><div class="celebrationStars">✨ ⭐ ✨</div><div class="celebrationBadge">LEVEL COMPLETE</div><h2 id="celebrationTitle">Great job!</h2><p id="celebrationText">You finished this place.</p><div id="celebrationReward">🏆 +30 XP</div><button id="nextStage" class="wideButton gold">NEXT ➜</button></section>
 <section id="placePanel" class="hidden" aria-live="polite">
   <button id="placeClose" class="panelClose">×</button>
@@ -26,5 +26,5 @@
   <div class="placeTask"><b>🎯 YOUR TASK</b><p id="placeTask"></p><button id="completePlace" class="wideButton gold">Complete lesson · +20 XP</button></div>
   <p id="placeFeedback" class="placeFeedback"></p>
 </section>
-<script type="module" src="./main.js?v=quiz-flow-v12"></script>
+<script type="module" src="./main.js?v=quiz-flow-v13"></script>
 </body></html>
