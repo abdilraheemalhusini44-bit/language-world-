@@ -16,3 +16,15 @@
 #quizChoices .quizChoice{text-align:left;display:flex;align-items:center;gap:10px;min-height:54px}
 .choiceLetter{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;height:28px;border-radius:8px;background:#ffffff20;color:#ffdf83}
 #quizFeedback{white-space:pre-line;line-height:1.55;text-align:left;background:#ffffff10;padding:12px;border-radius:12px}
+
+
+/* Interior-only view: remove exterior HUD while inside a building. */
+body.inside-building header,
+body.inside-building #mission,
+body.inside-building #hint,
+body.inside-building #viewControls,
+body.inside-building #nearby{display:none!important}
+body.inside-building #joy,
+body.inside-building #buttons{display:flex}
+body.inside-building #game,
+body.inside-building canvas{background:#c9b99c}
