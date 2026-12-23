@@ -238,13 +238,13 @@ function openDialogue(who,en,ar,quest=null){
    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
    if(!SpeechRecognition){$('feedback').textContent='Voice recognition is not supported in this browser. Try Chrome.';return}
    const recognition=new SpeechRecognition();
-   recognition.lang=/[\\u0600-\\u06FF]/.test(item.answer)?'ar-EG':'en-US';
+   recognition.lang=/[\u0600-\u06FF]/.test(item.answer)?'ar-EG':'en-US';
    recognition.interimResults=false;recognition.maxAlternatives=1;
    mic.disabled=true;mic.textContent='🎙️ Listening…';
    $('feedback').textContent='Speak now…';
    recognition.onresult=event=>{
     const spoken=event.results[0][0].transcript;
-    const clean=value=>value.toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^\\p{L}\\p{N} ]/gu,'').replace(/\\s+/g,' ').trim();
+    const clean=value=>value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim();
     const matched=clean(spoken)===clean(item.answer);
     $('feedback').textContent='You said: “'+spoken+'” — '+(matched?'Excellent! Correct pronunciation practice.':'Not quite. Listen and try again.');
     if(matched){selected=true;correct=true;$('dialogueNext').disabled=false;$('dialogueNext').textContent='NEXT ➜'}
