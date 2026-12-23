@@ -28,3 +28,7 @@ body.inside-building #joy,
 body.inside-building #buttons{display:flex}
 body.inside-building #game,
 body.inside-building canvas{background:#c9b99c}
+
+
+/* Clear loading and connection feedback for the game. */
+#bootScreen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 35%,#315b86 0,#172b4b 48%,#0b1428 100%);text-align:center;transition:opacity .45s ease}#bootScreen.done{opacity:0;pointer-events:none}#bootCard{width:min(440px,100%);padding:28px 22px;border:1px solid #8eb9e8;border-radius:24px;background:#101b36ed;box-shadow:0 20px 70px #0008}#bootLogo{font-size:48px;margin-bottom:10px}#bootCard h1{margin:0;color:#ffda75;font-size:28px;letter-spacing:1px}#bootCard p{color:#d6e5f7;line-height:1.6;font-size:14px}#startGame{width:100%;padding:15px;margin-top:10px;background:#e6a92f;color:#17233a;font-size:16px}#bootStatus{font-size:11px;color:#a9c5e4;margin-top:12px}#gameError{position:fixed;z-index:40;inset:auto 14px 14px;padding:14px;border-radius:14px;background:#7b2633;color:white;font-size:13px;line-height:1.5;display:none}
