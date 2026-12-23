@@ -204,6 +204,20 @@ function renderQuestLog(){
 $('questLogOpen').onclick=()=>{renderQuestLog();$('questLog').classList.remove('hidden')};
 $('questLogClose').onclick=()=>$('questLog').classList.add('hidden');
 
+const dailyKey='lw-daily-missions';
+const dailyGoals=[
+ {id:'lesson',name:'Complete one building lesson',detail:'Finish a lesson inside any building.',reward:15},
+ {id:'chat',name:'Talk to one character',detail:'Complete a conversation with an NPC.',reward:15},
+ {id:'quiz',name:'Pass one vocabulary quiz',detail:'Answer a vocabulary question correctly.',reward:15}
+];
+function localDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function getDaily(){let d;try{d=JSON.parse(localStorage.getItem(dailyKey)||'null')}catch(e){d=null}if(!d||d.date!==localDay())d={date:localDay(),lesson:0,chat:0,quiz:0,claimed:{}};return d}
+function renderDaily(){const list=$('dailyList');if(!list)return;const d=getDaily();list.innerHTML='';for(const g of dailyGoals){const done=!!d[g.id];const card=document.createElement('article');card.className='questCard'+(done?' questDone':'');const top=document.createElement('div');top.className='questCardTop';const name=document.createElement('b');name.textContent=(done?'✓ ':'☆ ')+g.name;const status=document.createElement('span');status.textContent=done?'COMPLETED':'IN PROGRESS';top.append(name,status);const detail=document.createElement('p');detail.textContent=g.detail;const reward=document.createElement('small');reward.textContent='Reward: +'+g.reward+' XP and +5 coins';card.append(top,detail,reward);list.append(card)}const count=dailyGoals.filter(g=>d[g.id]).length;$('dailyTotal').textContent=count+' / 3 missions completed today';localStorage.setItem(dailyKey,JSON.stringify(d))}
+function trackDaily(id){const d=getDaily();if(!d[id]){d[id]=1;if(!d.claimed[id]){const g=dailyGoals.find(x=>x.id===id);if(g){xp+=g.reward;localStorage.setItem('lw-xp',xp);addCoins(5);d.claimed[id]=true;refreshXP()}}}localStorage.setItem(dailyKey,JSON.stringify(d));renderDaily()}
+$('dailyOpen').onclick=()=>{renderDaily();$('dailyPanel').classList.remove('hidden')};
+$('dailyClose').onclick=()=>$('dailyPanel').classList.add('hidden');
+
+
 function openDialogue(who,en,ar,quest=null){
  const flows={
   'greet-alex':[
@@ -268,6 +282,7 @@ function openDialogue(who,en,ar,quest=null){
   if(!selected)return;
   if(!correct){$('dialogueNext').textContent='TRY AGAIN';$('dialogueNext').onclick=()=>renderStep();return}
   if(step<steps.length-1){step++;renderStep();$('listen').onclick=()=>say(steps[step].en);return}
+  trackDaily('chat');
   if(quest&&!quests[quest.id]){
    quests[quest.id]=true;localStorage.setItem('lw-quests',JSON.stringify(quests));renderQuestLog();
    xp+=quest.reward;addCoins(Math.max(5,Math.round(quest.reward/2)));localStorage.setItem('lw-xp',xp);refreshXP();
@@ -279,7 +294,7 @@ function openDialogue(who,en,ar,quest=null){
  renderStep();
 }
 $('close').onclick=()=>$('dialogue').classList.add('hidden');
-function openPlace(p){$('dialogue').classList.add('hidden');$('placeTitle').textContent=p.name+' · '+p.ar;$('placeIntro').textContent=p.intro;$('placeTask').textContent=p.task;$('placeFeedback').textContent=completed[p.id]?'Lesson completed before — practise again!':'';$('wordGrid').innerHTML='';for(const [en,ar] of p.words){const card=document.createElement('div');card.className='wordCard';const b=document.createElement('b');b.textContent=en;const s=document.createElement('span');s.textContent=ar;const btn=document.createElement('button');btn.textContent='🔊 Hear it';btn.onclick=()=>say(en);card.append(b,s,btn);$('wordGrid').append(card)}$('speakPlace').onclick=()=>say(p.words.map(w=>w[0]).join('. '));$('completePlace').onclick=()=>{if(!completed[p.id]){completed[p.id]=true;xp+=20;addCoins(8);localStorage.setItem('lw-xp',xp);localStorage.setItem('lw-places',JSON.stringify(completed));refreshXP();$('placeFeedback').textContent='Great work! +20 XP and +8 coins earned.';$('missionText').textContent='Lesson completed: '+p.name+'! Explore another building.'}else $('placeFeedback').textContent='You already earned XP for this lesson. Practise the words again!'};$('placePanel').classList.remove('hidden')}
+function openPlace(p){$('dialogue').classList.add('hidden');$('placeTitle').textContent=p.name+' · '+p.ar;$('placeIntro').textContent=p.intro;$('placeTask').textContent=p.task;$('placeFeedback').textContent=completed[p.id]?'Lesson completed before — practise again!':'';$('wordGrid').innerHTML='';for(const [en,ar] of p.words){const card=document.createElement('div');card.className='wordCard';const b=document.createElement('b');b.textContent=en;const s=document.createElement('span');s.textContent=ar;const btn=document.createElement('button');btn.textContent='🔊 Hear it';btn.onclick=()=>say(en);card.append(b,s,btn);$('wordGrid').append(card)}$('speakPlace').onclick=()=>say(p.words.map(w=>w[0]).join('. '));$('completePlace').onclick=()=>{if(!completed[p.id]){completed[p.id]=true;trackDaily('lesson');xp+=20;addCoins(8);localStorage.setItem('lw-xp',xp);localStorage.setItem('lw-places',JSON.stringify(completed));refreshXP();$('placeFeedback').textContent='Great work! +20 XP and +8 coins earned.';$('missionText').textContent='Lesson completed: '+p.name+'! Explore another building.'}else $('placeFeedback').textContent='You already earned XP for this lesson. Practise the words again!'};$('placePanel').classList.remove('hidden')}
 $('placeClose').onclick=()=>$('placePanel').classList.add('hidden');
 let activeQuiz=null,quizAnswered=false,quizCorrect=false;
 function openQuiz(obj){
@@ -304,7 +319,7 @@ function openQuiz(obj){
  });
  $('quizFeedback').textContent='';$('quizNext').disabled=true;$('quizNext').textContent='NEXT ➜';$('quizPanel').classList.remove('hidden');
 }
-$('quizNext').onclick=()=>{if(!activeQuiz||!quizAnswered)return;const p=activeQuiz.place;if(quizCorrect){learned[p.id]=learned[p.id]||[];if(!learned[p.id].includes(activeQuiz.word)){learned[p.id].push(activeQuiz.word);localStorage.setItem('lw-stage-words',JSON.stringify(learned));$('missionText').textContent='Correct! '+learned[p.id].length+'/4 words learned in '+p.name+'.';}}
+$('quizNext').onclick=()=>{if(!activeQuiz||!quizAnswered)return;const p=activeQuiz.place;if(quizCorrect){trackDaily('quiz');learned[p.id]=learned[p.id]||[];if(!learned[p.id].includes(activeQuiz.word)){learned[p.id].push(activeQuiz.word);localStorage.setItem('lw-stage-words',JSON.stringify(learned));$('missionText').textContent='Correct! '+learned[p.id].length+'/4 words learned in '+p.name+'.';}}
  $('quizPanel').classList.add('hidden');if(quizCorrect&&learned[p.id].length>=4){if(!completed[p.id]){completed[p.id]=true;xp+=30;addCoins(12);localStorage.setItem('lw-xp',xp);localStorage.setItem('lw-places',JSON.stringify(completed));refreshXP();}buildingMeshes.find(b=>b.place.id===p.id).roof.visible=true;currentPlace=null;setInteriorMode(null);showCelebration(p);return}
 };
 $('quizClose').onclick=()=>{$('quizPanel').classList.add('hidden');activeQuiz=null};
