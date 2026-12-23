@@ -30,5 +30,22 @@
   <p id="placeFeedback" class="placeFeedback"></p>
 </section>
 <footer id="siteFooter"><a href="./privacy.html">Privacy Policy</a><span>·</span><a href="./terms.html">Terms of Use</a><span>·</span><a href="./contact.html">Contact</a></footer>
-<script type="module" src="./main.js?v=complete-world-v23-20261223"></script>
+<script>
+(function(){
+ const boot=document.getElementById('bootScreen');
+ const status=document.getElementById('bootStatus');
+ const errorBox=document.getElementById('gameError');
+ document.getElementById('startGame').addEventListener('click',function(){
+  if(status) status.textContent='Opening the world…';
+  if(boot){boot.classList.add('done');setTimeout(function(){boot.remove()},500)}
+ },{once:true});
+ function showError(message){
+  if(errorBox){errorBox.style.display='block';errorBox.textContent='Game loading error: '+message+' — please refresh the page.'}
+  if(status)status.textContent='The game could not finish loading. Refresh the page.';
+ }
+ window.addEventListener('error',function(e){showError(e.message||'A script failed to load')});
+ window.addEventListener('unhandledrejection',function(e){showError(e.reason&&e.reason.message?e.reason.message:String(e.reason||'Module loading failed'))});
+})();
+</script>
+<script type="module" src="./main.js?v=complete-world-v24-20261223"></script>
 </body></html>
