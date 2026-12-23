@@ -70,6 +70,14 @@ function makeRoom(p){
  for(const cx of [-1.35,1.35]){const column=new THREE.Mesh(new THREE.BoxGeometry(.18,2.7,.18),trim);column.position.set(cx,1.35,4.0);g.add(column);}
  const step=new THREE.Mesh(new THREE.BoxGeometry(3.2,.22,1.0),mat(0xaaa9a3));step.position.set(0,.12,4.0);g.add(step);
  const sign=new THREE.Mesh(new THREE.PlaneGeometry(4.4,.8),signTexture(p.name.toUpperCase()));sign.position.set(0,2.8,3.54);g.add(sign);
+ if(p.id==='home'){
+  const roomLabel=(label,x,z,color)=>{const plate=new THREE.Mesh(new THREE.BoxGeometry(2.05,.48,.07),mat(color));plate.position.set(x,2.75,z);g.add(plate);const text=new THREE.Mesh(new THREE.PlaneGeometry(1.85,.34),signTexture(label));text.position.set(x,2.76,z+.045);g.add(text)};
+  const divider=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(0xd8d0c2));m.position.set(x,y,z);g.add(m)};
+  divider(2.2,2.35,.14,-1.25,1.18,.05);divider(2.2,2.35,.14,1.25,1.18,.05);
+  const zones=[[-2.35,-1.85,0xb98b72],[2.25,-1.85,0x8ca9bd],[-2.35,2.05,0xb9aa83],[2.25,2.05,0x9bb7a2]];
+  for(const [x,z,c] of zones){const rug=new THREE.Mesh(new THREE.BoxGeometry(2.0,.035,1.55),mat(c));rug.position.set(x,.13,z);g.add(rug)}
+  roomLabel('LIVING ROOM',-2.0,-3.22,0x76513e);roomLabel('BEDROOM',2.0,-3.22,0x526f91);roomLabel('KITCHEN',-2.0,3.16,0x8a6541);roomLabel('BATHROOM',2.0,3.16,0x4c8791);
+ }
  scene.add(g);roomGroups.set(p.id,g);buildingMeshes.push({place:p,mesh:g,roof});
  const item=(en,ar,x,z,type='box')=>{
  const g=new THREE.Group(),wood=mat(0x98643d),darkWood=mat(0x68432f),fabric=mat(0x547c9e),metal=mat(0x65717c),white=mat(0xe8e5dc),green=mat(0x438d59);
@@ -100,13 +108,35 @@ function makeRoom(p){
   part(new THREE.CylinderGeometry(.035,.05,.48,8),green,0,.24,0);for(let k=0;k<5;k++){const a=k*Math.PI*2/5;part(new THREE.SphereGeometry(.13,8,7),mat(0xe78ca9),Math.cos(a)*.14,.55,Math.sin(a)*.14)}part(new THREE.SphereGeometry(.1,8,7),mat(0xf0c84a),0,.55,0);
  }else if(en==='Suitcase'){
   part(new THREE.BoxGeometry(.68,.9,.32),mat(0x9a5741),0,.55,0);part(new THREE.BoxGeometry(.3,.08,.08),metal,0,1.06,0);for(const sx of [-.23,.23])part(new THREE.CylinderGeometry(.045,.045,.07,10),darkWood,sx,.08,.1);
+ }else if(en==='Wardrobe'){
+  part(new THREE.BoxGeometry(1.05,2.15,.62),darkWood,0,1.08,0);part(new THREE.BoxGeometry(.035,1.95,.04),gold,0,1.08,.33);for(const sx of [-.18,.18])part(new THREE.SphereGeometry(.045,8,8),gold,sx,1.08,.38);
+ }else if(en==='Fridge'){
+  part(new THREE.BoxGeometry(.9,1.9,.72),white,0,.98,0);part(new THREE.BoxGeometry(.82,.025,.04),metal,0,1.15,.38);part(new THREE.BoxGeometry(.05,.42,.05),metal,.31,.83,.4);
+ }else if(en==='TV'){
+  part(new THREE.BoxGeometry(1.35,.82,.12),mat(0x151c28),0,1.45,0);part(new THREE.BoxGeometry(1.2,.66,.025),mat(0x24506c),0,1.46,.075);part(new THREE.BoxGeometry(.12,.28,.12),metal,0,.98,0);
+ }else if(en==='Rug'){
+  part(new THREE.BoxGeometry(1.8,.035,1.35),mat(0x9c5360),0,.06,0);
+ }else if(en==='Pillow'){
+  part(new THREE.BoxGeometry(.5,.16,.36),white,0,.57,0);
+ }else if(en==='Mirror'){
+  part(new THREE.BoxGeometry(.82,1.25,.08),trim,0,1.35,0);part(new THREE.BoxGeometry(.68,1.1,.035),mat(0x91c4d5),0,1.35,.06);
+ }else if(en==='Sink'){
+  part(new THREE.BoxGeometry(.9,.72,.55),white,0,.42,0);part(new THREE.BoxGeometry(.75,.12,.48),mat(0xb9dce5),0,.82,0);part(new THREE.CylinderGeometry(.035,.035,.35,10),metal,0,1.02,-.12);
+ }else if(en==='Toilet'){
+  part(new THREE.BoxGeometry(.55,.55,.42),white,0,.32,0);part(new THREE.BoxGeometry(.52,.12,.52),white,0,.62,.04);part(new THREE.BoxGeometry(.48,.62,.18),white,0,.94,-.18);
+ }else if(en==='Shower'){
+  part(new THREE.BoxGeometry(.9,.08,.9),mat(0x9bcbd7),0,.08,0);part(new THREE.CylinderGeometry(.035,.035,2.1,10),metal,-.38,1.05,-.38);part(new THREE.BoxGeometry(.8,.08,.8),mat(0xb7d8df),0,2.1,0);
+ }else if(en==='Stove'){
+  part(new THREE.BoxGeometry(.9,.85,.68),white,0,.48,0);for(const sx of [-.22,.22])for(const sz of [-.18,.18])part(new THREE.CylinderGeometry(.12,.12,.035,16),metal,sx,.93,sz);
+ }else if(en==='Plant'){
+  part(new THREE.CylinderGeometry(.2,.24,.38,12),mat(0xb66f43),0,.19,0);part(new THREE.SphereGeometry(.4,10,8),green,0,.72,0);
  }else if(type==='round')part(new THREE.CylinderGeometry(.35,.4,.7,16),mat(0x4c91b8),0,.45,0);
  else if(type==='ball')part(new THREE.SphereGeometry(.4,16,12),mat(0xe5a83b),0,.4,0);
  else part(new THREE.BoxGeometry(.85,.75,.75),wood,0,.45,0);
  g.position.set(p.x+x,0,p.z+z);scene.add(g);
  const tag=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.42),signTexture(en));tag.position.set(p.x+x,1.85,p.z+z);scene.add(tag);roomObjects.push({place:p,en,ar,mesh:g,tag})
 };
- const items={school:[['Desk','مكتب',-2,-1],['Book','كتاب',0,-1],['Board','سبورة',0,-2.8],['Chair','كرسي',2,-1]],hospital:[['Bed','سرير',-1,-1],['Medicine','دواء',2,-2,'round'],['Chair','كرسي',2,1],['Desk','مكتب',-2,-2]],restaurant:[['Table','طاولة',-1,-1],['Chair','كرسي',2,-1],['Menu','قائمة الطعام',0,-2],['Cup','كوب',-2,1,'round']],market:[['Milk','لبن',-2,-1,'round'],['Bread','خبز',0,-1],['Apple','تفاحة',2,-1,'ball'],['Basket','سلة',0,1]],home:[['Sofa','أريكة',-1,-1],['Bed','سرير',2,-2],['Lamp','مصباح',-2,1,'round'],['Table','طاولة',1,1]],cafe:[['Coffee','قهوة',-2,-1,'round'],['Cup','كوب',0,-1,'round'],['Table','طاولة',2,-1],['Chair','كرسي',1,1]],library:[['Book','كتاب',-2,-1],['Shelf','رف',2,-2],['Desk','مكتب',-1,1],['Chair','كرسي',2,1]],airport:[['Ticket','تذكرة',-2,-1],['Suitcase','حقيبة',0,-1],['Plane','طائرة',2,-1],['Gate','بوابة',0,1]],hotel:[['Bed','سرير',-2,-1],['Key','مفتاح',0,-1],['Bell','جرس',2,-1],['Desk','مكتب',0,1]],park:[['Tree','شجرة',-2,-1],['Bench','مقعد',0,-1],['Flower','زهرة',2,-1,'ball'],['Path','ممر',0,1]],station:[['Train','قطار',-2,-1],['Clock','ساعة',0,-1],['Ticket','تذكرة',2,-1],['Bench','مقعد',0,1]]}[p.id]||[];
+ const items={school:[['Desk','مكتب',-2,-1],['Book','كتاب',0,-1],['Board','سبورة',0,-2.8],['Chair','كرسي',2,-1]],hospital:[['Bed','سرير',-1,-1],['Medicine','دواء',2,-2,'round'],['Chair','كرسي',2,1],['Desk','مكتب',-2,-2]],restaurant:[['Table','طاولة',-1,-1],['Chair','كرسي',2,-1],['Menu','قائمة الطعام',0,-2],['Cup','كوب',-2,1,'round']],market:[['Milk','لبن',-2,-1,'round'],['Bread','خبز',0,-1],['Apple','تفاحة',2,-1,'ball'],['Basket','سلة',0,1]],home:[['Sofa','أريكة',-2,-1],['TV','تلفاز',-2,-2.65],['Rug','سجادة',-1,-.7],['Bed','سرير',2,-2],['Pillow','وسادة',2,-2.5],['Wardrobe','خزانة ملابس',3,-.25],['Lamp','مصباح',-2,1,'round'],['Table','طاولة',-.2,1],['Fridge','ثلاجة',2.8,1.9],['Stove','موقد',1.5,2.2],['Sink','حوض',-.2,2.5],['Mirror','مرآة',-2.8,2.4],['Toilet','مرحاض',2.8,-1.7],['Shower','دُش',1.4,-.2],['Plant','نبات',-.1,-2.7]],cafe:[['Coffee','قهوة',-2,-1,'round'],['Cup','كوب',0,-1,'round'],['Table','طاولة',2,-1],['Chair','كرسي',1,1]],library:[['Book','كتاب',-2,-1],['Shelf','رف',2,-2],['Desk','مكتب',-1,1],['Chair','كرسي',2,1]],airport:[['Ticket','تذكرة',-2,-1],['Suitcase','حقيبة',0,-1],['Plane','طائرة',2,-1],['Gate','بوابة',0,1]],hotel:[['Bed','سرير',-2,-1],['Key','مفتاح',0,-1],['Bell','جرس',2,-1],['Desk','مكتب',0,1]],park:[['Tree','شجرة',-2,-1],['Bench','مقعد',0,-1],['Flower','زهرة',2,-1,'ball'],['Path','ممر',0,1]],station:[['Train','قطار',-2,-1],['Clock','ساعة',0,-1],['Ticket','تذكرة',2,-1],['Bench','مقعد',0,1]]}[p.id]||[];
  for(const v of items)item(...v);
 }
 for(const p of places)makeRoom(p);
