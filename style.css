@@ -49,3 +49,11 @@ body.inside-building canvas{background:#c9b99c}
 #miniMap{position:fixed;z-index:4;right:12px;bottom:58px;width:176px;height:120px;border:1px solid #ffffff88;border-radius:12px;background:#101b36d9;box-shadow:0 5px 18px #0005;pointer-events:none}
 body.inside-building #miniMap{display:block;right:10px;bottom:58px;width:145px;height:100px}
 @media(max-width:420px){#miniMap{width:128px;height:88px;right:8px;bottom:54px}body.inside-building #miniMap{width:112px;height:78px}}
+
+#questLogOpen{margin-top:8px;padding:7px 11px;border:1px solid #ffffff55;border-radius:9px;background:#183a62;color:#fff;font-weight:800;font-size:11px;cursor:pointer}
+#questLog{position:fixed;z-index:35;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,430px);max-height:78vh;overflow:auto;padding:22px 18px 18px;background:#101d36;color:#fff;border:1px solid #8db9e8;border-radius:18px;box-shadow:0 18px 60px #0009}
+#questLog h2{margin:5px 0 8px;font-size:23px}#questLogIntro{color:#c4d5eb;font-size:13px}
+.questCard{padding:12px;margin:10px 0;background:#1b2e4b;border:1px solid #526987;border-radius:12px}
+.questCardTop{display:flex;justify-content:space-between;gap:8px;align-items:center}.questCardTop b{font-size:14px}.questCardTop span{font-size:9px;color:#ffd46d;font-weight:900;letter-spacing:.5px}
+.questCard p{font-size:13px;margin:8px 0;color:#e0eaf7}.questCard small{font-size:11px;color:#a9bfd9}.questDone{border-color:#54c99a;background:#163b39}.questDone .questCardTop span{color:#70e3b0}
+.questTotal{margin-top:12px;padding:10px;text-align:center;background:#243d5c;border-radius:10px;font-weight:800;font-size:13px}
