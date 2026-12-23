@@ -32,13 +32,8 @@
 <footer id="siteFooter"><a href="./privacy.html">Privacy Policy</a><span>·</span><a href="./terms.html">Terms of Use</a><span>·</span><a href="./contact.html">Contact</a></footer>
 <script>
 (function(){
- const boot=document.getElementById('bootScreen');
  const status=document.getElementById('bootStatus');
  const errorBox=document.getElementById('gameError');
- document.getElementById('startGame').addEventListener('click',function(){
-  if(status) status.textContent='Opening the world…';
-  if(boot){boot.classList.add('done');setTimeout(function(){boot.remove()},500)}
- },{once:true});
  function showError(message){
   if(errorBox){errorBox.style.display='block';errorBox.textContent='Game loading error: '+message+' — please refresh the page.'}
   if(status)status.textContent='The game could not finish loading. Refresh the page.';
