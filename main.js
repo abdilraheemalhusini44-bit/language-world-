@@ -47,7 +47,41 @@ function makeRoom(p){
  const step=new THREE.Mesh(new THREE.BoxGeometry(3.2,.22,1.0),mat(0xaaa9a3));step.position.set(0,.12,4.0);g.add(step);
  const sign=new THREE.Mesh(new THREE.PlaneGeometry(4.4,.8),signTexture(p.name.toUpperCase()));sign.position.set(0,2.8,3.54);g.add(sign);
  scene.add(g);buildingMeshes.push({place:p,mesh:g,roof});
- const item=(en,ar,x,z,type='box')=>{let mesh=type==='round'?new THREE.Mesh(new THREE.CylinderGeometry(.35,.4,.7,14),mat(0x4c91b8)):type==='ball'?new THREE.Mesh(new THREE.SphereGeometry(.4,14,10),mat(0xe5a83b)):new THREE.Mesh(new THREE.BoxGeometry(.9,.75,.75),mat(0xb8895d));mesh.position.set(p.x+x,.48,p.z+z);scene.add(mesh);const tag=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.42),signTexture(en));tag.position.set(p.x+x,1.18,p.z+z);scene.add(tag);roomObjects.push({place:p,en,ar,mesh,tag})};
+ const item=(en,ar,x,z,type='box')=>{
+ const g=new THREE.Group(),wood=mat(0x98643d),darkWood=mat(0x68432f),fabric=mat(0x547c9e),metal=mat(0x65717c),white=mat(0xe8e5dc),green=mat(0x438d59);
+ const part=(geo,material,px,py,pz)=>{const m=new THREE.Mesh(geo,material);m.position.set(px,py,pz);g.add(m);return m};
+ if(en==='Chair'){
+  part(new THREE.BoxGeometry(.85,.14,.78),wood,0,.62,0);part(new THREE.BoxGeometry(.85,.85,.13),fabric,0,1.08,-.31);
+  for(const sx of [-.32,.32])for(const sz of [-.28,.28])part(new THREE.BoxGeometry(.09,.62,.09),darkWood,sx,.31,sz);
+ }else if(en==='Desk'||en==='Table'){
+  part(new THREE.BoxGeometry(1.55,.16,1.05),wood,0,.9,0);for(const sx of [-.62,.62])for(const sz of [-.38,.38])part(new THREE.BoxGeometry(.12,.86,.12),darkWood,sx,.43,sz);
+ }else if(en==='Bed'){
+  part(new THREE.BoxGeometry(1.45,.25,2.05),darkWood,0,.48,0);part(new THREE.BoxGeometry(1.38,.22,1.9),white,0,.7,0);part(new THREE.BoxGeometry(1.25,.2,.48),fabric,0,.84,-.66);part(new THREE.BoxGeometry(1.5,.22,.14),wood,0,.3,-.98);
+ }else if(en==='Sofa'){
+  part(new THREE.BoxGeometry(1.8,.42,.78),fabric,0,.58,0);part(new THREE.BoxGeometry(1.8,.8,.2),fabric,0,.98,-.29);for(const sx of [-.82,.82])part(new THREE.BoxGeometry(.18,.62,.8),fabric,sx,.72,0);
+ }else if(en==='Shelf'||en==='Bookcase'){
+  part(new THREE.BoxGeometry(1.4,1.9,.22),darkWood,0,1,0);for(const yy of [.4,.9,1.4,1.85])part(new THREE.BoxGeometry(1.35,.08,.65),wood,0,yy,.2);
+  const colors=[0x9a4545,0x345d86,0xc69a42,0x56856b];for(let row=0;row<3;row++)for(let k=0;k<4;k++)part(new THREE.BoxGeometry(.2,.34,.16),mat(colors[k]),-.48+k*.31,.62+row*.48,.18);
+ }else if(en==='Lamp'){
+  part(new THREE.CylinderGeometry(.25,.3,.1,16),metal,0,.08,0);part(new THREE.CylinderGeometry(.045,.055,.8,12),metal,0,.5,0);part(new THREE.ConeGeometry(.3,.38,16),mat(0xf0d27b),0,1.05,0);
+ }else if(en==='Tree'){
+  part(new THREE.CylinderGeometry(.12,.2,1.1,8),wood,0,.55,0);part(new THREE.SphereGeometry(.62,12,10),green,0,1.45,0);
+ }else if(en==='Bench'){
+  part(new THREE.BoxGeometry(1.5,.14,.48),wood,0,.62,0);part(new THREE.BoxGeometry(1.5,.48,.12),wood,0,.94,-.2);for(const sx of [-.58,.58])part(new THREE.BoxGeometry(.1,.6,.1),metal,sx,.3,0);
+ }else if(en==='Clock'){
+  part(new THREE.CylinderGeometry(.48,.48,.1,24),white,0,1,0);part(new THREE.BoxGeometry(.04,.32,.035),darkWood,0,1.1,.07);part(new THREE.BoxGeometry(.25,.04,.035),darkWood,.1,.98,.07);
+ }else if(en==='Book'||en==='Menu'||en==='Ticket'){
+  part(new THREE.BoxGeometry(.72,.12,.92),mat(en==='Ticket'?0xe8d28b:0x315b8c),0,.5,0);part(new THREE.BoxGeometry(.04,.125,.92),mat(0xd8c7a4),-.32,.5,0);
+ }else if(en==='Flower'){
+  part(new THREE.CylinderGeometry(.035,.05,.48,8),green,0,.24,0);for(let k=0;k<5;k++){const a=k*Math.PI*2/5;part(new THREE.SphereGeometry(.13,8,7),mat(0xe78ca9),Math.cos(a)*.14,.55,Math.sin(a)*.14)}part(new THREE.SphereGeometry(.1,8,7),mat(0xf0c84a),0,.55,0);
+ }else if(en==='Suitcase'){
+  part(new THREE.BoxGeometry(.68,.9,.32),mat(0x9a5741),0,.55,0);part(new THREE.BoxGeometry(.3,.08,.08),metal,0,1.06,0);for(const sx of [-.23,.23])part(new THREE.CylinderGeometry(.045,.045,.07,10),darkWood,sx,.08,.1);
+ }else if(type==='round')part(new THREE.CylinderGeometry(.35,.4,.7,16),mat(0x4c91b8),0,.45,0);
+ else if(type==='ball')part(new THREE.SphereGeometry(.4,16,12),mat(0xe5a83b),0,.4,0);
+ else part(new THREE.BoxGeometry(.85,.75,.75),wood,0,.45,0);
+ g.position.set(p.x+x,0,p.z+z);scene.add(g);
+ const tag=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.42),signTexture(en));tag.position.set(p.x+x,1.85,p.z+z);scene.add(tag);roomObjects.push({place:p,en,ar,mesh:g,tag})
+};
  const items={school:[['Desk','مكتب',-2,-1],['Book','كتاب',0,-1],['Board','سبورة',0,-2.8],['Chair','كرسي',2,-1]],hospital:[['Bed','سرير',-1,-1],['Medicine','دواء',2,-2,'round'],['Chair','كرسي',2,1],['Desk','مكتب',-2,-2]],restaurant:[['Table','طاولة',-1,-1],['Chair','كرسي',2,-1],['Menu','قائمة الطعام',0,-2],['Cup','كوب',-2,1,'round']],market:[['Milk','لبن',-2,-1,'round'],['Bread','خبز',0,-1],['Apple','تفاحة',2,-1,'ball'],['Basket','سلة',0,1]],home:[['Sofa','أريكة',-1,-1],['Bed','سرير',2,-2],['Lamp','مصباح',-2,1,'round'],['Table','طاولة',1,1]],cafe:[['Coffee','قهوة',-2,-1,'round'],['Cup','كوب',0,-1,'round'],['Table','طاولة',2,-1],['Chair','كرسي',1,1]],library:[['Book','كتاب',-2,-1],['Shelf','رف',2,-2],['Desk','مكتب',-1,1],['Chair','كرسي',2,1]],airport:[['Ticket','تذكرة',-2,-1],['Suitcase','حقيبة',0,-1],['Plane','طائرة',2,-1],['Gate','بوابة',0,1]],hotel:[['Bed','سرير',-2,-1],['Key','مفتاح',0,-1],['Bell','جرس',2,-1],['Desk','مكتب',0,1]],park:[['Tree','شجرة',-2,-1],['Bench','مقعد',0,-1],['Flower','زهرة',2,-1,'ball'],['Path','ممر',0,1]],station:[['Train','قطار',-2,-1],['Clock','ساعة',0,-1],['Ticket','تذكرة',2,-1],['Bench','مقعد',0,1]]}[p.id]||[];
  for(const v of items)item(...v);
 }
@@ -70,7 +104,7 @@ $('nextStage').onclick=()=>{$('celebration').classList.add('hidden');pendingNext
 function regionStage(){return getStage()<7?0:getStage()<places.length?1:2}
 function updateStageUI(){activeStage=getStage();stagePortal.material.opacity=regionStage()===0?.18:.78;stagePortal.material.emissiveIntensity=regionStage()===0?.25:1.8;const region=regionStage();$('stageTitle').textContent=region===0?'STAGE 1 / 2 · GREEN TOWN':region===1?'STAGE 2 / 2 · TRAVEL CITY':'ALL REGIONS COMPLETE!';$('stageProgress').textContent=region===0?'Region 1: explore the original town and complete all 7 locations. '+Math.min(activeStage,7)+'/7 locations complete.':region===1?'Region 2 unlocked! Explore the new area across the bridge. '+(activeStage-7)+'/4 locations complete.':'You completed both regions!';$('missionText').textContent=region===0?'Explore this town, learn 4 words in each location, then unlock the bridge.':region===1?'Cross the bridge to the new travel city and explore its locations.':'Amazing! Both regions completed.';}
 for(let i=0;i<55;i++){let x=(Math.random()-.5)*100,z=(Math.random()-.5)*100;if(Math.abs(x)<9||Math.abs(z)<8)continue;let near=places.some(p=>Math.hypot(x-p.x,z-p.z)<7);if(near)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,1,7),mat(0x79533a));trunk.position.set(x,.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(.85,9,8),mat(0x438d59));crown.position.set(x,1.5,z);scene.add(crown)}
-updateStageUI();
+updateStageUI();if(pendingNext){const resumePlace=places.find(p=>p.id===pendingNext);if(resumePlace)showCelebration(resumePlace)}
 function person(x,z,color,isPlayer=false){
  const g=new THREE.Group();
  const skin=mat(0xd99a72),shirt=mat(color),pants=mat(isPlayer?0x182b48:0x26364a),shoes=mat(0x101827),hair=mat(0x211b1b),white=mat(0xffffff),iris=mat(0x243b5a);
