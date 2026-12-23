@@ -231,14 +231,7 @@ function openQuiz(obj){
    if(quizAnswered)return;quizAnswered=true;quizCorrect=choice.toLowerCase()===obj.en.toLowerCase();
    for(const q of $('quizChoices').children){q.disabled=true;if(q.dataset.answer==='correct')q.classList.add('correctChoice');else if(q===btn&&!quizCorrect)q.classList.add('wrongChoice')}
    const status=quizCorrect?'Correct answer! أحسنت.':'Your answer is not correct. الإجابة الصحيحة هي:';
-   const analysis=status+'
-
-'+obj.en+' = '+obj.ar+'
-
-Example: “I learned a new word: '+obj.en+'.”
-الترجمة: تعلمت كلمة جديدة: '+obj.ar+'.
-
-Remember the word and its meaning.';
+   const analysis=status+'\n\n'+obj.en+' = '+obj.ar+'\n\nExample: “I learned a new word: '+obj.en+'.”\nالترجمة: تعلمت كلمة جديدة: '+obj.ar+'.\n\nRemember the word and its meaning.';
    $('quizFeedback').textContent=analysis;$('quizNext').disabled=false;$('quizNext').textContent='NEXT ➜';
   };
   btn.dataset.answer=choice.toLowerCase()===obj.en.toLowerCase()?'correct':'option';$('quizChoices').append(btn);
