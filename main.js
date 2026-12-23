@@ -205,12 +205,55 @@ $('questLogOpen').onclick=()=>{renderQuestLog();$('questLog').classList.remove('
 $('questLogClose').onclick=()=>$('questLog').classList.add('hidden');
 
 function openDialogue(who,en,ar,quest=null){
- $('speaker').textContent=who;$('english').textContent=en;$('arabic').textContent=ar;$('feedback').textContent='';$('dialogueChoices').innerHTML='';$('dialogueNext').disabled=true;$('dialogueNext').textContent='NEXT ➜';
- const options=quest&&quest.id==='greet-alex'?['Hello! How are you?','Good night! Goodbye.','I would like a ticket.']:quest&&quest.id==='order-mia'?['A coffee, please.','Where is the hospital?','I am a student.']:quest&&quest.id==='vocab-teacher'?['Adventure','Window','Classroom']:[quest?quest.answer:'Continue'];
- let selected=false,correct=false;
- for(const option of options){const btn=document.createElement('button');btn.className='quizChoice';btn.textContent=option;btn.onclick=()=>{if(selected)return;selected=true;correct=option===(quest?quest.answer:'');for(const q of $('dialogueChoices').children){q.disabled=true;if(q.textContent===(quest?quest.answer:''))q.classList.add('correctChoice');else if(q===btn&&!correct)q.classList.add('wrongChoice')}$('feedback').textContent=correct?'Correct! إجابة صحيحة.':'الإجابة الصحيحة: '+(quest?quest.answer:'');$('dialogueNext').disabled=false};$('dialogueChoices').append(btn)}
- $('dialogue').classList.remove('hidden');$('listen').onclick=()=>say(en);
- $('dialogueNext').onclick=()=>{if(!selected)return;if(correct&&quest&&!quests[quest.id]){quests[quest.id]=true;localStorage.setItem('lw-quests',JSON.stringify(quests));renderQuestLog();xp+=quest.reward;addCoins(Math.max(5,Math.round(quest.reward/2)));localStorage.setItem('lw-xp',xp);refreshXP();$('feedback').textContent+=' +'+quest.reward+' XP';$('missionText').textContent=quest.success;say(quest.success)}$('dialogueNext').textContent='CLOSE';$('dialogueNext').onclick=()=>$('dialogue').classList.add('hidden')};
+ const flows={
+  'greet-alex':[
+   {en:'Hello! How are you?',ar:'مرحبًا! كيف حالك؟',options:['I am fine, thank you.','I am a book.','At the airport.'],answer:'I am fine, thank you.'},
+   {en:'What is your name?',ar:'ما اسمك؟',options:['My name is Alex.','I would like coffee.','It is raining.'],answer:'My name is Alex.'},
+   {en:'Nice to meet you!',ar:'سعيد بمقابلتك!',options:['Nice to meet you too!','I need a ticket.','Good morning yesterday.'],answer:'Nice to meet you too!'}
+  ],
+  'order-mia':[
+   {en:'What would you like?',ar:'ماذا تحب أن تطلب؟',options:['A coffee, please.','I am a student.','Where is the school?'],answer:'A coffee, please.'},
+   {en:'Would you like sugar?',ar:'هل تريد سكرًا؟',options:['Yes, please.','My name is Mia.','I go by train.'],answer:'Yes, please.'},
+   {en:'Anything else?',ar:'هل تريد شيئًا آخر؟',options:['No, thank you.','I am eleven books.','Good night, airport.'],answer:'No, thank you.'}
+  ],
+  'vocab-teacher':[
+   {en:'Which word means مغامرة?',ar:'أي كلمة معناها مغامرة؟',options:['Adventure','Window','Classroom'],answer:'Adventure'},
+   {en:'Choose the correct sentence.',ar:'اختر الجملة الصحيحة.',options:['I love adventure.','I adventure love.','Love I adventures.'],answer:'I love adventure.'},
+   {en:'What does “brave” mean?',ar:'ما معنى كلمة brave؟',options:['شجاع','جائع','هادئ'],answer:'شجاع'}
+  ]
+ };
+ const steps=quest&&flows[quest.id]?flows[quest.id]:[{en,ar,options:[quest?quest.answer:'Continue'],answer:quest?quest.answer:'Continue'}];
+ let step=0,selected=false,correct=false;
+ $('speaker').textContent=who;$('dialogue').classList.remove('hidden');
+ function renderStep(){
+  const item=steps[step];selected=false;correct=false;
+  $('english').textContent=item.en;$('arabic').textContent=item.ar;
+  $('feedback').textContent='Conversation '+(step+1)+' / '+steps.length;
+  $('dialogueChoices').innerHTML='';$('dialogueNext').disabled=true;
+  $('dialogueNext').textContent='CHECK ➜';
+  for(const option of item.options){
+   const btn=document.createElement('button');btn.className='quizChoice';btn.textContent=option;
+   btn.onclick=()=>{if(selected)return;selected=true;correct=option===item.answer;
+    for(const q of $('dialogueChoices').children){q.disabled=true;if(q.textContent===item.answer)q.classList.add('correctChoice');else if(q===btn&&!correct)q.classList.add('wrongChoice')}
+    $('feedback').textContent=correct?'Correct! إجابة صحيحة.':'Try again next time. الإجابة الصحيحة: '+item.answer;
+    $('dialogueNext').disabled=false;
+   };$('dialogueChoices').append(btn);
+  }
+ }
+ $('listen').onclick=()=>say(steps[step].en);
+ $('dialogueNext').onclick=()=>{
+  if(!selected)return;
+  if(!correct){$('dialogueNext').textContent='TRY AGAIN';$('dialogueNext').onclick=()=>renderStep();return}
+  if(step<steps.length-1){step++;renderStep();$('listen').onclick=()=>say(steps[step].en);return}
+  if(quest&&!quests[quest.id]){
+   quests[quest.id]=true;localStorage.setItem('lw-quests',JSON.stringify(quests));renderQuestLog();
+   xp+=quest.reward;addCoins(Math.max(5,Math.round(quest.reward/2)));localStorage.setItem('lw-xp',xp);refreshXP();
+   $('missionText').textContent=quest.success;say(quest.success);
+   $('feedback').textContent='Conversation complete! +'+quest.reward+' XP';
+  }else $('feedback').textContent='Conversation complete! Great practice.';
+  $('dialogueNext').textContent='CLOSE';$('dialogueNext').onclick=()=>$('dialogue').classList.add('hidden');
+ };
+ renderStep();
 }
 $('close').onclick=()=>$('dialogue').classList.add('hidden');
 function openPlace(p){$('dialogue').classList.add('hidden');$('placeTitle').textContent=p.name+' · '+p.ar;$('placeIntro').textContent=p.intro;$('placeTask').textContent=p.task;$('placeFeedback').textContent=completed[p.id]?'Lesson completed before — practise again!':'';$('wordGrid').innerHTML='';for(const [en,ar] of p.words){const card=document.createElement('div');card.className='wordCard';const b=document.createElement('b');b.textContent=en;const s=document.createElement('span');s.textContent=ar;const btn=document.createElement('button');btn.textContent='🔊 Hear it';btn.onclick=()=>say(en);card.append(b,s,btn);$('wordGrid').append(card)}$('speakPlace').onclick=()=>say(p.words.map(w=>w[0]).join('. '));$('completePlace').onclick=()=>{if(!completed[p.id]){completed[p.id]=true;xp+=20;addCoins(8);localStorage.setItem('lw-xp',xp);localStorage.setItem('lw-places',JSON.stringify(completed));refreshXP();$('placeFeedback').textContent='Great work! +20 XP and +8 coins earned.';$('missionText').textContent='Lesson completed: '+p.name+'! Explore another building.'}else $('placeFeedback').textContent='You already earned XP for this lesson. Practise the words again!'};$('placePanel').classList.remove('hidden')}
