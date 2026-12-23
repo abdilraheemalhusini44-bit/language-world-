@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101b36"><meta name="description" content="Explore a 3D world and learn English.">
+<link rel="stylesheet" href="./style.css"><link rel="manifest" href="./manifest.webmanifest">
+<title>Language World</title>
+</head>
+<body>
+<div id="game"></div>
+<header><div><b>🌍 LANGUAGE WORLD</b><small>Learn • Explore • Speak</small></div><div>⭐ <span id="xp">0</span> XP · LV <span id="level">1</span></div></header>
+<section id="mission"><b>YOUR MISSION</b><p id="missionText">Find Alex and say hello!</p></section>
+<div id="hint">Move with the joystick. Walk near people and tap INTERACT.</div>
+<div id="joy"><div id="stick"></div></div>
+<div id="buttons"><button id="run">🏃<small>RUN</small></button><button id="jump">⬆️<small>JUMP</small></button><button id="interact">✦<small>INTERACT</small></button></div>
+<section id="dialogue" class="hidden"><b id="speaker">ALEX</b><button id="close">×</button><h2 id="english">Hello! How are you?</h2><p id="arabic">مرحبًا! كيف حالك؟</p><button id="listen">🔊 Listen</button><button id="answer">I'm fine, thank you!</button><p id="feedback"></p></section>
+<script type="module" src="./main.js"></script>
+</body></html>
