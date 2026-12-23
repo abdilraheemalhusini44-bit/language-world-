@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101b36"><meta name="description" content="Explore a 3D world and learn English.">
-<link rel="stylesheet" href="./style.css?v=360-v1"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css?v=hero-360-v2"><link rel="manifest" href="./manifest.webmanifest">
 <title>Language World</title>
 </head>
 <body>
@@ -13,6 +13,7 @@
 <div id="hint">Use the joystick to explore. Go near a building or person and tap INTERACT.</div>
 <div id="nearby" class="hidden"></div>
 <div id="joy"><div id="stick"></div></div>
+<div id="viewControls" aria-label="Camera direction"><button data-view="back" title="View behind">⬇️</button><button data-view="left" title="View left">⬅️</button><button data-view="front" title="View front">⬆️</button><button data-view="right" title="View right">➡️</button></div>
 <div id="buttons"><button id="run">🏃<small>RUN</small></button><button id="jump">⬆️<small>JUMP</small></button><button id="interact">✦<small>INTERACT</small></button></div>
 <section id="dialogue" class="hidden"><b id="speaker">ALEX</b><button id="close">×</button><h2 id="english">Hello! How are you?</h2><p id="arabic">مرحبًا! كيف حالك؟</p><button id="listen">🔊 Listen</button><button id="answer">I'm fine, thank you!</button><p id="feedback"></p></section>
 <section id="placePanel" class="hidden" aria-live="polite">
@@ -23,5 +24,5 @@
   <div class="placeTask"><b>🎯 YOUR TASK</b><p id="placeTask"></p><button id="completePlace" class="wideButton gold">Complete lesson · +20 XP</button></div>
   <p id="placeFeedback" class="placeFeedback"></p>
 </section>
-<script type="module" src="./main.js?v=360-v1"></script>
+<script type="module" src="./main.js?v=hero-360-v2"></script>
 </body></html>
