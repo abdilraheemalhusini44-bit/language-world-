@@ -35,3 +35,5 @@ body.inside-building canvas{background:#c9b99c}
 
 /* Keep the WebGL canvas behind all game controls and give it a stable viewport. */
 #game{position:fixed;inset:0;z-index:0;overflow:hidden}#game canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block}body{overflow:hidden;background:#9cc9e8}
+
+#game{z-index:0!important}#game canvas{z-index:0!important;pointer-events:auto}#bootScreen{z-index:30!important}#gameError{display:block;z-index:50;max-width:620px;margin:auto;bottom:12px;left:12px;right:12px;white-space:pre-wrap;pointer-events:none}
