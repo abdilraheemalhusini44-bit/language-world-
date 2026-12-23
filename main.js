@@ -1,6 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const $=id=>document.getElementById(id);
-let xp=Number(localStorage.getItem('lw-xp')||0);\nlet coins=Number(localStorage.getItem('lw-coins')||0);
+let xp=Number(localStorage.getItem('lw-xp')||0);
+let coins=Number(localStorage.getItem('lw-coins')||0);
 const completed=JSON.parse(localStorage.getItem('lw-places')||'{}');
 const learned=JSON.parse(localStorage.getItem('lw-stage-words')||'{}');
 let activeStage=0;let pendingNext=localStorage.getItem('lw-pending-next')||'';function getStage(){let i=0;while(i<places.length&&(learned[places[i].id]||[]).length>=4){if(pendingNext===places[i].id)break;i++}return i}
@@ -230,7 +231,14 @@ function openQuiz(obj){
    if(quizAnswered)return;quizAnswered=true;quizCorrect=choice.toLowerCase()===obj.en.toLowerCase();
    for(const q of $('quizChoices').children){q.disabled=true;if(q.dataset.answer==='correct')q.classList.add('correctChoice');else if(q===btn&&!quizCorrect)q.classList.add('wrongChoice')}
    const status=quizCorrect?'Correct answer! أحسنت.':'Your answer is not correct. الإجابة الصحيحة هي:';
-   const analysis=status+'\n\n'+obj.en+' = '+obj.ar+'\n\nExample: “I learned a new word: '+obj.en+'.”\nالترجمة: تعلمت كلمة جديدة: '+obj.ar+'.\n\nRemember the word and its meaning.';
+   const analysis=status+'
+
+'+obj.en+' = '+obj.ar+'
+
+Example: “I learned a new word: '+obj.en+'.”
+الترجمة: تعلمت كلمة جديدة: '+obj.ar+'.
+
+Remember the word and its meaning.';
    $('quizFeedback').textContent=analysis;$('quizNext').disabled=false;$('quizNext').textContent='NEXT ➜';
   };
   btn.dataset.answer=choice.toLowerCase()===obj.en.toLowerCase()?'correct':'option';$('quizChoices').append(btn);
@@ -258,7 +266,8 @@ function drawMiniMap(){
  miniCtx.fillStyle='#69c5ff';miniCtx.beginPath();miniCtx.arc(px(player.position.x),py(player.position.z),5,0,Math.PI*2);miniCtx.fill();miniCtx.strokeStyle='#fff';miniCtx.lineWidth=1.5;miniCtx.stroke();
  miniCtx.fillStyle='#fff';miniCtx.font='bold 9px Arial';miniCtx.fillText('YOU',Math.min(w-32,px(player.position.x)+7),Math.max(10,py(player.position.z)-7));
 }
-\nlet last=performance.now();
+
+let last=performance.now();
 function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;const speed=$('celebration').classList.contains('hidden')?(running?8:5):0;const forwardX=-Math.sin(cameraYaw),forwardZ=-Math.cos(cameraYaw),rightX=Math.cos(cameraYaw),rightZ=-Math.sin(cameraYaw);const moveX=(rightX*input.x+forwardX*(-input.y))*speed*dt,moveZ=(rightZ*input.x+forwardZ*(-input.y))*speed*dt;player.position.x=THREE.MathUtils.clamp(player.position.x+moveX,-52,122);if(regionStage()===0&&player.position.x>51.5)player.position.x=51.5;player.position.z=THREE.MathUtils.clamp(player.position.z+moveZ,-52,52);if(currentPlace){const rx=player.position.x-currentPlace.x,rz=player.position.z-currentPlace.z;player.position.x=currentPlace.x+THREE.MathUtils.clamp(rx,-3.25,3.25);if(rz>3.3){if(Math.abs(player.position.x-currentPlace.x)>1.12)player.position.z=currentPlace.z+3.28;else player.position.z=Math.min(player.position.z,currentPlace.z+4.65)}else player.position.z=Math.max(player.position.z,currentPlace.z-2.95)}const walking=Math.abs(input.x)+Math.abs(input.y)>.05;if(walking){player.rotation.y=Math.atan2(moveX,moveZ);const swing=Math.sin(now*.012)*(running?.72:.42);player.userData.armL.rotation.x=swing;player.userData.armR.rotation.x=-swing;player.userData.legL.rotation.x=-swing;player.userData.legR.rotation.x=swing}else{for(const part of Object.values(player.userData))part.rotation.x=THREE.MathUtils.lerp(part.rotation.x,0,.18)}vy-=15*dt;player.position.y=Math.max(0,player.position.y+vy*dt);if(player.position.y===0)vy=0;nearPlace=null;nearObject=null;if(!currentPlace){let best=5.8;for(const item of buildingMeshes){const idx=places.findIndex(p=>p.id===item.place.id);const unlocked=idx<=getStage()&&(idx<7||regionStage()>=1);const d=Math.hypot(player.position.x-item.place.x,player.position.z-(item.place.z+4.2));if(d<best&&unlocked){best=d;nearPlace=item.place}}}else{let bestObj=2.5;for(const obj of roomObjects){if(obj.place.id!==currentPlace.id)continue;const d=Math.hypot(player.position.x-obj.mesh.position.x,player.position.z-obj.mesh.position.z);if(d<bestObj){bestObj=d;nearObject=obj}}$('nearby').classList.add('hidden')}if(nearPlace){$('nearby').innerHTML='<span>OPEN</span><small>'+nearPlace.name+'</small>';$('nearby').setAttribute('aria-label','Open '+nearPlace.name);$('nearby').classList.remove('hidden');$('interact').innerHTML='🚪<small>OPEN</small>'}else if(currentPlace){$('interact').innerHTML='🚪<small>EXIT</small>'}else{$('interact').innerHTML='✦<small>INTERACT</small>';const locked=buildingMeshes.find(item=>{const idx=places.findIndex(p=>p.id===item.place.id);return idx>getStage()&&Math.hypot(player.position.x-item.place.x,player.position.z-(item.place.z+4.2))<5.8});if(locked){$('nearby').textContent='🔒 Finish the previous stage first';$('nearby').classList.remove('hidden')}else{$('nearby').classList.add('hidden')}}const radius=currentPlace?5.4:22,horizontal=Math.cos(cameraPitch)*radius,vertical=Math.sin(cameraPitch)*radius;const camOffset=currentPlace?new THREE.Vector3(Math.sin(cameraYaw)*horizontal,vertical,-Math.cos(cameraYaw)*horizontal):new THREE.Vector3(Math.sin(cameraYaw)*horizontal,vertical,Math.cos(cameraYaw)*horizontal);const desiredCamera=new THREE.Vector3(player.position.x+camOffset.x,player.position.y+camOffset.y+(currentPlace?1.4:0),player.position.z+camOffset.z);if(!camera.userData.initialized){camera.position.copy(desiredCamera);camera.userData.initialized=true}else camera.position.lerp(desiredCamera,.18);camera.lookAt(player.position.x,player.position.y+1.15,player.position.z);drawMiniMap();renderer.render(scene,camera)}
 // Enable soft shadows on the full world after every mesh has been created.
 scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
